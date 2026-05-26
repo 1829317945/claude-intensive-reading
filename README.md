@@ -1,95 +1,93 @@
-# Intensive Reading (外刊精读)
+# 外刊精读 (Intensive Reading)
 
-A Claude Code skill for intensive reading of English-language publications like The Economist, The Atlantic, Nature, and more. Designed for Chinese-speaking English learners who want to master vocabulary through real-world context.
+一个用于精读英文外刊的 Claude Code Skill，支持《经济学人》《大西洋月刊》《自然》《纽约时报》等主流外刊。面向中文母语的英语学习者，核心理念是：**词汇只有在真实语境中才能真正被掌握**。
 
-## Features
+## 功能特性
 
-- **Paragraph-by-paragraph breakdown** — original text, summary, vocabulary, difficult sentences, and cultural background for each paragraph
-- **Real-context example sentences** — every vocabulary word comes with authentic examples from movies, TV shows, TED talks, interviews, and documentaries (not dictionary-made examples)
-- **Multiple input methods** — paste text directly, provide a URL, or describe a topic you want to read about
-- **ANKI-ready vocabulary lists** — each session ends with a formatted vocabulary table ready for flashcard import
-- **Gold sentence picks** — 2-3 memorable sentences from the article with translation and imitation prompts
-- **Extended reading recommendations** — thematically related articles suggested after each session
+- **逐段精讲** — 每段包含原文、段落大意、生词精讲、难句解析、文化背景
+- **真实场景例句** — 每个生词搭配影视剧、TED 演讲、名人访谈、纪录片等真实语料中的例句，拒绝词典编造
+- **三种输入方式** — 粘贴文章原文、提供外刊链接、描述主题让 AI 搜索
+- **ANKI 词汇表** — 每节课末尾生成格式化词汇表，可直接导入 ANKI 制作闪卡
+- **今日金句** — 从文章中精选 2-3 个值得背诵的句子，附翻译与仿写提示
+- **延伸阅读** — 推荐 2-3 篇主题相关的外刊文章
 
-## Installation
+## 安装
 
-Place the `SKILL.md` file in your Claude Code skills directory:
+将 `SKILL.md` 放入 Claude Code 的 skills 目录：
 
 ```bash
 mkdir -p ~/.claude/skills/intensive-reading
 cp SKILL.md ~/.claude/skills/intensive-reading/
 ```
 
-The skill auto-triggers when you paste an English article, provide a link to one, or mention keywords like 精读, 外刊, or 逐段讲解 in Chinese.
+当你粘贴英文文章、提供外刊链接、或提到"精读""外刊""逐段讲解"等关键词时，Skill 会自动触发。
 
-## Usage
+## 使用方法
 
-Once installed, simply start a conversation with Claude Code and:
+安装后，直接在对话中输入：
 
 ```
 精读这篇经济学人文章：https://www.economist.com/...
 ```
 
-Or paste an article directly:
+或者直接粘贴文章：
 
 ```
 帮我精读下面这段文章：
 
-[article text here]
+[在此粘贴文章内容]
 ```
 
-Or ask for a topic:
+也可以指定主题：
 
 ```
 帮我找一篇关于人工智能伦理的纽约时报文章，然后精读
 ```
 
-## Teaching Methodology
+## 教学理念
 
-The core philosophy: **vocabulary is only truly mastered in authentic context.**
+### 优先讲解
 
-### What gets taught
+- 高频学术词汇（AWL 词表、COCA 高频词）
+- 熟词僻义（常见词的不常见用法）
+- 地道搭配（collocations、phrasal verbs、idioms）
+- 话题核心词（理解文章主题所必需的专业词汇）
+- 值得纳入主动词汇表的表达
 
-- High-frequency academic words (AWL, COCA)
-- Common words with uncommon meanings (熟词僻义)
-- Natural collocations, phrasal verbs, and idioms
-- Topic-core vocabulary essential for comprehension
-- Expressions worth adding to active vocabulary
+### 跳过不讲
 
-### What gets skipped
+- 过于生僻的专业术语（除非影响理解）
+- A1-A2 级别的极基础词汇
+- 前面段落已讲过的重复词汇
 
-- Overly obscure technical jargon (unless it blocks understanding)
-- A1-A2 level basic vocabulary
-- Words already taught in previous paragraphs
+### 例句来源优先级
 
-### Example sentence source priority
+1. 经典电影台词（标注电影名、年份）
+2. 热门美剧/英剧对白（标注剧名、季/集）
+3. TED 演讲 / 毕业演讲（标注演讲者、场合、年份）
+4. 名人访谈/脱口秀（标注节目名、人物）
+5. 纪录片旁白（标注片名）
+6. BBC/CNN 等新闻播报（标注媒体、日期）
 
-1. Classic movie lines (with film title and year)
-2. Popular TV series dialogue (with show name, season/episode)
-3. TED talks / commencement speeches (with speaker, occasion, year)
-4. Celebrity interviews / talk shows (with program name, person)
-5. Documentary narration (with title)
-6. BBC/CNN news broadcasts (with outlet and date)
+## 输出结构
 
-## Output Structure
+每次精读按三步流程展开：
 
-Each session follows a three-step flow:
+| 阶段 | 内容 |
+|------|------|
+| **文章概览** | 文章来源、主题概括、难度评级（1-5星，CEFR等级）、话题标签、中文摘要 |
+| **逐段精读** | 原文 → 段落大意 → 生词精讲（3-8个词汇，配影视例句）→ 难句解析 → 文化背景 |
+| **全文回顾** | 核心词汇清单（ANKI 格式）、今日金句、延伸阅读推荐 |
 
-| Step | Content |
-|------|---------|
-| **Overview** | Source, topic, difficulty rating (1-5 stars, CEFR level), topic tags, Chinese summary |
-| **Paragraph deep-dive** | Original text → summary → vocabulary deep-dive (3-8 words with movie/TV examples) → difficult sentence analysis → cultural background |
-| **Review** | Full vocabulary list (ANKI format), gold sentences for memorization, extended reading suggestions |
+## 完整示例
 
-## Example Session
+详见 [SKILL.md](SKILL.md)，其中包含了驱动 Claude Code 完成精读教学的完整提示词模板。
 
-See [SKILL.md](SKILL.md) for the full prompt template used by Claude Code to deliver this experience.
+## 环境要求
 
-## Requirements
+- Claude Code（需支持 Skill 功能）
+- WebFetch 工具权限（用于从 URL 获取文章）
 
-- Claude Code (with skill support)
-- WebFetch tool access (for fetching articles from URLs)
-
-## License
+## 许可证
 
 MIT
